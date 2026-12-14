@@ -18,7 +18,7 @@ form.addEventListener('submit',e=>{
  if(!form.reportValidity())return;
  const data=new FormData(form);
  const val=key=>String(data.get(key)||'').trim();
- const keys=[['nome','Nome'],['email','E-mail'],['whatsapp','WhatsApp'],['pais','País'],['fuso','Cidade/fuso'],['contexto','Contexto de missão'],['tempo','Tempo no campo'],['disponibilidade','Disponibilidade']];
+ const keys=[['nome','Nome'],['email','E-mail'],['whatsapp','WhatsApp'],['tempo','Tempo no campo'],['missao','Contexto de missão']];
  if(keys.some(([key])=>!val(key))||!data.has('ativo')||!data.has('consentimento')){document.querySelector('#form-status').textContent='Preencha todos os campos obrigatórios e confirme os dois compromissos.';return;}
  const message=['Olá, André! Gostaria de manifestar meu interesse no Alma Missionária.','',...keys.map(([key,label])=>label+': '+val(key)),'','Confirmo que estou em atividade missionária e autorizo o contato sobre o projeto.'].join('\n');
  const link=makeUrl(message);
