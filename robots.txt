@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://almamissionaria.vercel.app/sitemap.xml
