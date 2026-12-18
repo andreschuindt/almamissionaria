@@ -18,9 +18,12 @@ form.addEventListener('submit',e=>{
  if(!form.reportValidity())return;
  const data=new FormData(form);
  const val=key=>String(data.get(key)||'').trim();
- const keys=[['nome','Nome'],['email','E-mail'],['whatsapp','WhatsApp'],['tempo','Tempo no campo'],['missao','Contexto de missão']];
- if(keys.some(([key])=>!val(key))||!data.has('ativo')||!data.has('consentimento')){document.querySelector('#form-status').textContent='Preencha todos os campos obrigatórios e confirme os dois compromissos.';return;}
- const message=['Olá, André! Gostaria de manifestar meu interesse no Alma Missionária.','',...keys.map(([key,label])=>label+': '+val(key)),'','Confirmo que estou em atividade missionária e autorizo o contato sobre o projeto.'].join('\n');
+ const keys=[['nome','Nome'],['whatsapp','WhatsApp'],['tempo','Tempo no campo']];
+ if(keys.some(([key])=>!val(key))||!data.has('ativo')||!data.has('consentimento')){document.querySelector('#form-status').textContent='Preencha os campos obrigatórios e confirme os dois compromissos.';return;}
+ const lines=['Olá, André! Gostaria de manifestar meu interesse no Alma Missionária.','',...keys.map(([key,label])=>label+': '+val(key))];
+ if(val('missao'))lines.push('Onde sirvo hoje: '+val('missao'));
+ lines.push('','Confirmo que estou em atividade missionária e autorizo o contato sobre o projeto.');
+ const message=lines.join('\n');
  const link=makeUrl(message);
  document.querySelector('#form-status').textContent='Revise e envie a mensagem no WhatsApp para concluir sua manifestação de interesse.';
  // Navegação ocorre após consentimento explícito. A página não armazena dados do formulário.
